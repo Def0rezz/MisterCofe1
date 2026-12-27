@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мистер Кофе — кофейня в Ейске</title>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Golos+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--dark:#2b1a12;--brown:#6f4328;--caramel:#c89566;--beige:#e8d8c3;--cream:#fbf5ec}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.65 "Golos Text",system-ui,sans-serif;background:var(--cream);color:var(--dark)}
+h1,h2{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.1}
+h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:24px}
+a{color:inherit}
+section,footer{padding:clamp(56px,9vw,110px) max(20px,calc((100% - 1040px)/2))}
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;color:var(--cream);
+background:linear-gradient(0deg,rgba(30,16,9,.93),rgba(30,16,9,.25)),url("https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1800&q=80") center/cover,var(--dark)}
+.hero h1{font-size:clamp(3.4rem,13vw,9rem);animation:up 1s both}
+.hero p{font-size:1.25rem;margin:12px 0 28px;animation:up 1s .15s both}
+.row{display:flex;flex-wrap:wrap;gap:12px;animation:up 1s .3s both}
+.btn{display:inline-block;padding:14px 30px;border:2px solid var(--caramel);border-radius:40px;background:var(--caramel);color:var(--dark);font:600 1rem "Golos Text",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-3px)}
+.btn.ghost{background:transparent;color:inherit}
+:focus-visible{outline:3px solid var(--caramel);outline-offset:3px}
+.about p{max-width:36em;font-size:1.3rem}
+.menu{background:var(--beige)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.card{background:var(--cream);border-radius:18px 18px 40px 18px;padding:22px 24px;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 28px rgba(111,67,40,.18)}
+.card div{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:1.15rem}
+.card b{color:var(--brown);white-space:nowrap}
+.card p{font-size:.95rem;color:var(--brown)}
+.contacts address{font-style:normal;font-size:1.2rem;margin-bottom:28px}
+.contacts address a{font-weight:600}
+.note{margin-top:12px;color:var(--brown)}
+footer{background:var(--dark);color:var(--beige);padding-block:44px}
+dialog{margin:auto;border:0;border-radius:24px;padding:28px;width:min(92vw,400px);background:var(--cream);color:var(--dark);text-align:center}
+dialog::backdrop{background:rgba(30,16,9,.65)}
+dialog .btn{width:100%;margin-top:12px}
+dialog .ghost{border-color:var(--brown)}
+.bar{display:none}
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.js .reveal.on{opacity:1;transform:none}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+@media(max-width:700px){
+.bar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--dark);color:var(--cream)}
+.bar .btn{flex:1;text-align:center;padding:12px 8px}
+body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+<section class="hero">
+  <h1>Мистер Кофе</h1>
+  <p>Кофейня в Ейске на улице Победы. Ежедневно до 22:00.</p>
+  <div class="row">
+    <button class="btn" data-order>Заказать</button>
+    <a class="btn ghost" href="tel:+79186253222">Позвонить</a>
+  </div>
+</section>
+</header>
+<main>
+<section class="about reveal">
+  <h2>О нас</h2>
+  <p>«Мистер Кофе» — место, где можно взять любимый кофе с собой по пути или спокойно выпить чашку за столиком. К напиткам есть круассаны и десерты.</p>
+</section>
+<section class="menu" id="menu">
+  <h2>Меню</h2>
+  <div class="grid">
+    <article class="card reveal"><div>Капучино <b>90–120 ₽</b></div><p>Эспрессо с плотной молочной пенкой</p></article>
+    <article class="card reveal"><div>Латте <b>130–170 ₽</b></div><p>Мягкий вкус, много молока</p></article>
+    <article class="card reveal"><div>Американо <b>90–120 ₽</b></div><p>Эспрессо с горячей водой</p></article>
+    <article class="card reveal"><div>Раф <b>170–220 ₽</b></div><p>Эспрессо, сливки и ванильный сахар</p></article>
+    <article class="card reveal"><div>Флэт уайт <b>150–190 ₽</b></div><p>Двойной эспрессо и тонкая молочная пена</p></article>
+    <article class="card reveal"><div>Круассан <b>100–150 ₽</b></div><p>Слоёное тесто на сливочном масле</p></article>
+    <article class="card reveal"><div>Чизкейк <b>180–250 ₽</b></div><p>Нежный сливочный десерт</p></article>
+    <article class="card reveal"><div>Тирамису <b>200–260 ₽</b></div><p>Маскарпоне, савоярди и кофе</p></article>
+  </div>
+</section>
+<section class="contacts reveal" id="contacts">
+  <h2>Контакты</h2>
+  <address>ул. Победы, 99/3, Ейск<br>Телефон: <a href="tel:+79186253222">+7 (918) 625-32-22</a><br>Ежедневно до 22:00</address>
+  <div class="row">
+    <a class="btn" href="tel:+79186253222">Позвонить</a>
+    <button class="btn ghost" data-max>Написать в MAX</button>
+  </div>
+  <p class="note">Пишите нам в MAX</p>
+</section>
+</main>
+<footer>
+  <p><strong>Мистер Кофе</strong><br>ул. Победы, 99/3, Ейск<br><a href="tel:+79186253222">+7 (918) 625-32-22</a><br>Ежедневно до 22:00</p>
+</footer>
+<nav class="bar" aria-label="Связаться">
+  <a class="btn" href="tel:+79186253222">Позвонить</a>
+  <button class="btn ghost" data-max>Написать в MAX</button>
+</nav>
+<dialog id="dlg">
+  <h2 id="dt"></h2>
+  <p id="dx"></p>
+  <a class="btn" href="tel:+79186253222">Позвонить</a>
+  <button class="btn ghost" id="copy">Скопировать номер</button>
+  <form method="dialog"><button class="btn ghost">Закрыть</button></form>
+</dialog>
+<script>
+const dlg=document.getElementById('dlg'),copy=document.getElementById('copy');
+function show(title,text){
+  document.getElementById('dt').textContent=title;
+  document.getElementById('dx').textContent=text;
+  copy.textContent='Скопировать номер';
+  dlg.showModal();
+}
+document.querySelectorAll('[data-order]').forEach(b=>b.onclick=()=>show('Заказать','Позвоните нам, чтобы сделать заказ: +7 (918) 625-32-22'));
+document.querySelectorAll('[data-max]').forEach(b=>b.onclick=()=>show('Пишите нам в MAX','Найдите нас в MAX по номеру +7 (918) 625-32-22'));
+copy.onclick=()=>navigator.clipboard.writeText('+79186253222').then(()=>copy.textContent='Номер скопирован',()=>copy.textContent='Не удалось скопировать');
+if('IntersectionObserver' in window){
+  document.documentElement.classList.add('js');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}));
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
